@@ -1,0 +1,157 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Body */
+body {
+    background: linear-gradient(135deg, #f5f7fb 0%, #e4ecfa 100%);
+    color: #2c3e50;
+    padding: 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main heading at top, centered */
+.main-heading {
+    text-align: center;
+    font-size: 3rem;
+    background: linear-gradient(45deg, #3a7bd5, #3a6073);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Container */
+.container {
+    max-width: 750px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* Headings inside container */
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: #1e293b;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Forms */
+form {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Inputs & Textarea */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #334155;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Input focus */
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #3a7bd5;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(58, 123, 213, 0.15);
+}
+
+/* Button */
+button {
+    background: linear-gradient(135deg, #3a7bd5 0%, #2a65b5 100%);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(58, 123, 213, 0.25);
+    transition: all 0.2s ease;
+    align-self: flex-start; /* Button ko left side me neat alignment dene k liye */
+}
+
+/* Button hover & active */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(58, 123, 213, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#answer, #summary {
+    white-space: pre-line;
+}
+
+/* Loading status text */
+p[id$="-loading"] {
+    font-size: 14px;
+    color: #64748b;
+    font-style: italic;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Output text (Answer & Summary) */
+#answer, #summary {
+    margin-top: 5px;
+    padding: 16px 20px;
+    background: #f0f7ff;
+    border-left: 5px solid #3a7bd5;
+    border-radius: 4px 14px 14px 4px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1e3a8a;
+    display: none; /* Jab tak text na ho tab tak khali box na dikhe */
+}
+
+/* Jab javascript se content aayega tab show karne k liye helper class */
+#answer:not(:empty), 
+#summary:not(:empty) {
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Divider */
+hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+}

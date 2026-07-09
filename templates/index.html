@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personal Assistant</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <h1 class="main-heading">AI Personal Assistant</h1>
+
+    <div class="container">
+
+        <h2>Ask Anything</h2>
+        <form id="askForm">
+            <input type="text" name="question" placeholder="Ask anything..." required>
+            <button type="submit">Ask</button>
+        </form>
+        <p id="ask-loading" style="display:none;">Processing...</p>
+        <p id="answer"></p>
+
+        <hr>
+
+        <h2>Summarize Email</h2>
+        <form id="emailForm">
+            <textarea name="email" placeholder="Paste your email..." required></textarea>
+            <button type="submit">Summarize</button>
+        </form>
+        <p id="summary-loading" style="display:none;">Processing...</p>
+        <p id="summary"></p>
+    </div>
+
+    <script>
+        // ---- Ask Anything form ----
+        const askForm = document.getElementById("askForm");
+        const askLoading = document.getElementById("ask-loading");
+        const answerBox = document.getElementById("answer");
+
+        askForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const question = askForm.question.value.trim();
+            if (!question) return;
+
+            answerBox.textContent = "";
+            askLoading.style.display = "block";
+
+            try {
+                const formData = new FormData();
+                formData.append("question", question);
+
+                const res = await fetch("/ask", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    answerBox.textContent = data.response;
+                } else {
+                    answerBox.textContent = "Error: " + (data.error || "Something went wrong");
+                }
+            } catch (err) {
+                answerBox.textContent = "Error: " + err.message;
+            } finally {
+                askLoading.style.display = "none";
+            }
+        });
+
+        // ---- Summarize Email form ----
+        const emailForm = document.getElementById("emailForm");
+        const summaryLoading = document.getElementById("summary-loading");
+        const summaryBox = document.getElementById("summary");
+
+        emailForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const emailText = emailForm.email.value.trim();
+            if (!emailText) return;
+
+            summaryBox.textContent = "";
+            summaryLoading.style.display = "block";
+
+            try {
+                const formData = new FormData();
+                formData.append("email", emailText);
+
+                const res = await fetch("/summarize", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    summaryBox.textContent = data.response;
+                } else {
+                    summaryBox.textContent = "Error: " + (data.error || "Something went wrong");
+                }
+            } catch (err) {
+                summaryBox.textContent = "Error: " + err.message;
+            } finally {
+                summaryLoading.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
